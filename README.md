@@ -43,3 +43,28 @@ touch .zsh_secrets
 - **環境変数を追加したい場合**: `.zsh_env` を編集してください。
 - **特定の関数ファイルを読み込みたくない場合**: ファイル拡張子を `.disabled` に変更するか、`config.zsh` の `FUNCTIONS_SKIP_PATTERNS` にパターンを追加してください。
 - **デバッグ**: 関数が正しく読み込まれない場合は、`config.zsh` で `FUNCTIONS_DEBUG=true` に設定して詳細を確認してください。
+
+## キャッシュ削除
+
+`cache-clean` は Linux の `$HOME/.cache` 内の明示的な許可リストだけを対象にします。
+
+| コマンド | 動作 |
+| --- | --- |
+| `cache-clean` | 用途・正確なパス・個別容量・合計を表示し、確認後に削除 |
+| `cache-clean --dry-run` | 削除候補の表示のみ |
+| `cache-clean --downloads` | 再ダウンロードが必要な開発用キャッシュも対象 |
+| `cache-clean --downloads --dry-run` | 拡張候補の表示のみ |
+| `cache-clean --help` | ヘルプ |
+
+削除前に対象アプリを終了してください。端末で y または Y を入力した場合のみ削除します。
+未分類の領域、AI エージェントの認証・ランタイム・モデル、検証データ、ブラウザのプロファイル全体は削除しません。
+root 実行、非対話削除、シンボリックリンク、対象内のマウント、計測不能な対象を拒否します。
+確認後に対象の識別情報と容量を再確認しますが、並行書き込みを完全に防止する仕組みではありません。
+表示容量は割当済み容量の推定値で、実際に解放されたファイルシステム容量とは異なる場合があります。
+GNU coreutils と Linux の /proc が必要です。XDG_CACHE_HOME の変更先は対象外です。
+
+隔離テスト（Zsh、Python 3、非 root の Linux が必要）:
+
+```bash
+python3 tests/test_cache_clean.py
+```
