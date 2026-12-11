@@ -1,5 +1,6 @@
 # Interactive, allowlist-only cleanup of $HOME/.cache (Linux/GNU tools).
-function cache-clean() (
+function cache-clean() {
+    (
     emulate -L zsh
     setopt pipefail
     local dry_run=0 downloads=0 rc=0 arg root root_id entry browser profile kind
@@ -51,7 +52,8 @@ function cache-clean() (
             (( ${#parts} >= 6 )) || return 1
             mp=$(printf '%b.' "${parts[5]}") || return 1
             mp=${mp%.}
-            if [[ "$mp" == "$p" || "$mp" == "$p/"* ]]; then
+            if [[ "$mp" == "$root" || "$mp" == "$p" || "$mp" == "$p/"* ||
+                  ( "$mp" == "$root/"* && "$p" == "$mp/"* ) ]]; then
                 return 1
             fi
         done
@@ -127,7 +129,7 @@ function cache-clean() (
         if [[ "$kib" != <-> ]]; then
             print -u2 -r -- "[SKIP] Invalid measurement: ${(q)entry}"; rc=1; continue
         fi
-        printf '  %s\n    Path: %s\n    Size: %s KiB\n' "${labels[i]}" "${(q)entry}" "$kib" || return 1
+        printf '  %s\n    Path: %s\n    Size: %s KiB\n' "${(V)labels[i]}" "${(q)entry}" "$kib" || return 1
         targets+=("$entry"); identities+=("$identity"); sizes+=("$kib")
         (( total += kib ))
     done
@@ -168,4 +170,5 @@ function cache-clean() (
     done
     printf 'Removed candidate usage (pre-delete estimate): %s KiB\n' "$reclaimed"
     return "$rc"
-)
+    )
+}
