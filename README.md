@@ -68,3 +68,15 @@ GNU coreutils と Linux の /proc が必要です。XDG_CACHE_HOME の変更先�
 ```bash
 python3 tests/test_cache_clean.py
 ```
+
+## システムパッケージの更新
+
+```zsh
+system-update
+```
+
+Ubuntu/Debian の APT 更新、通常アップグレード、dist-upgrade、autoremove を順に実行し、
+Homebrew がインストールされている場合は brew update、brew upgrade を実行します。
+各コマンドが失敗した時点で停止します。Homebrew がない場合は明示的にスキップします。
+APT の upgrade、dist-upgrade、autoremove は -y を使用するため、パッケージの削除が発生する場合があります。
+通常ユーザーで実行してください。APT のみ sudo を使用します。
