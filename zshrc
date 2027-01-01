@@ -29,6 +29,12 @@ alias df="df -h"
 alias ld="lazydocker"
 alias lg="lazygit"
 
+# Load dotfiles-git's Worktree-aware lg function when available.
+if [[ -f "$DOTFILES_SHELL_ROOT/dotfiles-git/lazygit/_shell/lazygit-worktree.zsh" &&
+      -r "$DOTFILES_SHELL_ROOT/dotfiles-git/lazygit/_shell/lazygit-worktree.zsh" ]]; then
+    source "$DOTFILES_SHELL_ROOT/dotfiles-git/lazygit/_shell/lazygit-worktree.zsh"
+fi
+
 # ディレクトリ作成と移動
 mkdirdate() {
     local d=$(date +"%Y%m%d")

@@ -44,6 +44,16 @@ touch .zsh_secrets
 - **特定の関数ファイルを読み込みたくない場合**: ファイル拡張子を `.disabled` に変更するか、`config.zsh` の `FUNCTIONS_SKIP_PATTERNS` にパターンを追加してください。
 - **デバッグ**: 関数が正しく読み込まれない場合は、`config.zsh` で `FUNCTIONS_DEBUG=true` に設定して詳細を確認してください。
 
+## Lazygit の Worktree 切り替え
+
+`lg` は、同じ `components/` 配下の dotfiles-git が提供する
+`lazygit/_shell/lazygit-worktree.zsh` を Zsh 起動時に読み込みます。
+Lazygit 内で Worktree を切り替えて正常終了すると、親シェルも選択したディレクトリへ移動します。
+dotfiles-git が未導入、または関数ファイルが存在しない・読み取れない場合は、従来の `alias lg=lazygit` のまま動作します。
+直接 `lazygit` を実行した場合は親シェルのディレクトリは変わりません。
+
+両コンポーネントを更新した後、新しい Zsh を起動してください。
+
 ## キャッシュ削除
 
 `cache-clean` は Linux の `$HOME/.cache` 内の明示的な許可リストだけを対象にします。
